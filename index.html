@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДИЗAIKA — AI-дизайнер наружной рекламы</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a14;
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .email-wrapper {
+    max-width: 620px;
+    margin: 0 auto;
+    background: #0d0d1f;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #0d1b4b 0%, #0a0a25 40%, #1a0a35 100%);
+    padding: 40px 40px 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 0 0;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(160,80,255,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(60,120,255,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .logo-block {
+    display: inline-block;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .logo-text {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .logo-ai {
+    background: linear-gradient(135deg, #c850f0 0%, #5060ff 100%);
+    color: #fff;
+    padding: 2px 8px 4px;
+    border-radius: 6px;
+    font-style: italic;
+    box-shadow: 0 0 20px rgba(180,80,255,0.6);
+    transform: skewX(-6deg);
+    display: inline-block;
+  }
+
+  .header-tagline {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .header-tagline span {
+    background: linear-gradient(90deg, #b060ff, #6080ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+  }
+
+  .header-visual {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    display: block;
+    position: relative;
+    z-index: 2;
+    margin-top: 10px;
+  }
+
+  /* ─── PROMO BAND ─── */
+  .promo-band {
+    background: linear-gradient(90deg, #c850f0 0%, #5060ff 100%);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .promo-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .promo-code-box {
+    background: rgba(255,255,255,0.2);
+    border: 2px dashed rgba(255,255,255,0.6);
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  }
+  .promo-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    padding: 40px 40px;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(160,80,255,0.4), transparent);
+  }
+
+  /* ─── BENEFITS ─── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .benefit-card {
+    background: linear-gradient(135deg, #12122a 0%, #0f0f25 100%);
+    border: 1px solid rgba(160,80,255,0.2);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #c850f0, #5060ff);
+  }
+  .benefit-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .benefit-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .benefit-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+  .benefit-card.highlight {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #1a0a35 0%, #0d1540 100%);
+    border-color: rgba(160,80,255,0.4);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .highlight-stat {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #c850f0, #5060ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .highlight-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+  .highlight-text strong {
+    color: #fff;
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #12122a;
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    min-width: 32px;
+    background: linear-gradient(135deg, #c850f0, #5060ff);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .step-content {}
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ─── EXAMPLES ─── */
+  .examples-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .example-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: #12122a;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .example-placeholder {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #1a1a3a, #0f1535);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(160,80,255,0.15);
+    border-radius: 12px;
+  }
+  .example-placeholder .icon { font-size: 32px; opacity: 0.5; }
+  .example-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .example-tag {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .review-card {
+    background: #12122a;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .review-quote {
+    font-size: 36px;
+    color: rgba(160,80,255,0.3);
+    font-family: 'Unbounded', sans-serif;
+    line-height: 1;
+    margin-bottom: -8px;
+  }
+  .review-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c850f0, #5060ff);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .author-role {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 1px;
+  }
+  .review-stars {
+    position: absolute;
+    top: 20px; right: 20px;
+    color: #f5c518;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── CTA ─── */
+  .cta-block {
+    background: linear-gradient(135deg, #1a0a35 0%, #0d1540 100%);
+    margin: 0 40px 40px;
+    border-radius: 20px;
+    padding: 36px 32px;
+    text-align: center;
+    border: 1px solid rgba(160,80,255,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(160,80,255,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #c850f0 0%, #5060ff 100%);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 8px 30px rgba(160,80,255,0.4);
+    letter-spacing: 0.5px;
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 30px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* ─── PROMO REMINDER ─── */
+  .promo-reminder {
+    background: rgba(200,80,240,0.08);
+    border: 1px dashed rgba(200,80,240,0.4);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 0 40px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .promo-reminder-icon { font-size: 28px; flex-shrink: 0; }
+  .promo-reminder-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .promo-reminder-text strong {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    color: #fff;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .promo-reminder-code {
+    background: linear-gradient(90deg, #c850f0, #5060ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: #08080f;
+    padding: 30px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .footer-logo .logo-ai {
+    font-size: 14px;
+    padding: 1px 6px 2px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1.6;
+  }
+  .footer-copy a {
+    color: rgba(160,80,255,0.6);
+    text-decoration: none;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(160,80,255,0.2), transparent);
+    margin: 0 40px;
+  }
+
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <div class="header">
+    <div class="logo-block">
+      <div class="logo-text">
+        ДИЗ<span class="logo-ai">AI</span>КА
+      </div>
+    </div>
+    <div class="header-tagline">
+      Профессиональный <span>AI-дизайнер</span><br>наружной рекламы
+    </div>
+    <div class="header-sub">
+      Объёмные буквы, световые короба, неон — готовый дизайн с фотопривязкой прямо в Telegram. За 1 минуту. В 10 раз дешевле дизайнера.
+    </div>
+    <!-- Вставьте шапку-картинку: замените src на реальный URL -->
+    <img src="images/placeholder.png" alt="ДИЗAIKA — AI-дизайнер наружной рекламы" class="header-visual" style="display:none">
+    <!-- Визуальный заменитель (убрать, когда добавите реальное изображение) -->
+    <div style="background: url('https://img.emltrust.com/en/v5/user-files?userId=1293399&resource=himg&disposition=inline&name=6oiairt1tifxtfxpki1cchp8g5u8xbtu4ge49kdnqbcwkj4up4zufqcqqr8ftntw45yxbjz9ynmak4') 0% 0% / cover repeat-x; border-radius: 12px 12px 0px 0px; height: 197px; display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; z-index: 2;"></div>
+  </div>
+  <!-- ══════════════════ PROMO BAND ══════════════════ -->
+  <div class="promo-band">
+    <span class="promo-label">🎁 Промокод для новых пользователей</span>
+    <span class="promo-code-box">FREE50</span>
+    <span class="promo-note">— 50 бесплатных генераций</span>
+  </div>
+  <!-- ══════════════════ BENEFITS ══════════════════ -->
+  <div class="section">
+    <div class="section-title">Почему ДИЗAIKA</div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">⚡</span>
+        <div class="benefit-title">Результат за 1 минуту</div>
+        <div class="benefit-desc">Вместо ожидания дизайнера целый день — готовая фотопривязка за 60 секунд</div>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🎯</span>
+        <div class="benefit-title">Понимает наружку</div>
+        <div class="benefit-desc">Обучен на типах вывесок: объёмные буквы, неон, световые короба, фрезеровка</div>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">📸</span>
+        <div class="benefit-title">Фотореалистично</div>
+        <div class="benefit-desc">3D-фотопривязки, которые убеждают клиента лучше любого каталога</div>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">💬</span>
+        <div class="benefit-title">Прямо в Telegram</div>
+        <div class="benefit-desc">Никаких установок. Открыл чат — и работаешь</div>
+      </div>
+      <div class="benefit-card highlight">
+        <div class="highlight-stat">10×</div>
+        <div class="highlight-text">
+          <strong>Дешевле штатного дизайнера</strong>
+          Отправьте красивую визуализацию клиенту ещё на этапе первого звонка — не теряйте сделки из-за долгого ожидания
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+  <div class="section">
+    <div class="section-title">Как начать</div>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Перейдите в бот</div>
+          <div class="step-desc">Откройте <a href="https://t.me/dizaika_bot" target="_blank" style="text-decoration: underline; color: #ffffff;">t.me/dizaika_bot</a> и нажмите «СТАРТ» — всё готово к работе сразу</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Введите промокод FREE50</div>
+          <div class="step-desc">Получите 50 бесплатных генераций — хватит, чтобы оценить качество в реальных задачах</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Загрузите фото фасада</div>
+          <div class="step-desc">Отправьте фотографию объекта и опишите, какую вывеску хотите — бот сделает остальное</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Получите готовую визуализацию</div>
+          <div class="step-desc">Фотореалистичная привязка через 30–60 секунд — отправляйте клиенту прямо из чата</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <!-- ══════════════════ EXAMPLES ══════════════════ -->
+  <div class="section">
+    <div class="section-title">Примеры работ</div>
+    <div class="examples-grid">
+      <div style="position:relative;">
+        <div class="example-placeholder" style="background-color: #e5e5e5; background-image: url('https://img.emltrust.com/en/v5/user-files?userId=1293399&resource=himg&disposition=inline&name=64t8iyhdtsraqpxpki1cchp8g5oqy6jt8p88jhmiaht1ia8o6q5ta6k4hgauw4dd8zdq18f5yo8rneusfpf146yizme'); background-size: cover;">
+          <span class="icon"></span>
+          <span class="example-label"></span>
+        </div>
+        <div class="example-tag">Световой короб</div>
+      </div>
+      <div style="position:relative;">
+        <div class="example-placeholder" style="background-color: #e5e5e5; background-image: url('https://img.emltrust.com/en/v5/user-files?userId=1293399&resource=himg&disposition=inline&name=6zwg9j4z6jofdjxpki1cchp8g5oqy6jt8p88jhmiaht1ia8o6q5t11yx7hsyxqtsxzdq18f5yo8rnjhmbzi7b43jgcy'); background-size: cover;">
+          <span class="icon"></span>
+          <span class="example-label"></span>
+        </div>
+        <div class="example-tag">Объёмные буквы</div>
+      </div>
+      <div style="position:relative;">
+        <div class="example-placeholder" style="background-color: #e5e5e5; background-image: url('https://img.emltrust.com/en/v5/user-files?userId=1293399&resource=himg&disposition=inline&name=6zmbwb6b4pcnyuxpki1cchp8g5oksm1e5koet74wnh7jm7i9rhz9w3ww9n83ot88ir3s1p9auq1cpzg63ja1f8cx7oazwpdw5ge77ady'); background-size: cover;">
+          <span class="icon"></span>
+          <span class="example-label"></span>
+        </div>
+        <div class="example-tag">Неон</div>
+      </div>
+      <div style="position:relative;">
+        <div class="example-placeholder" style="background-color: #e5e5e5; background-image: url('https://img.emltrust.com/en/v5/user-files?userId=1293399&resource=himg&disposition=inline&name=6g5t1az3fbis4zxpki1cchp8g5oksm1e5koet74wnh7jm7i9rhz9w3ww9n83ot88it73c9zorw1g5mg63ja1f8cx7oayr36ubbqqykme'); background-size: cover; background-repeat: repeat-x; background-position-y: center;">
+          <span class="icon"></span>
+          <span class="example-label"></span>
+        </div>
+        <div class="example-tag">Фасадная вывеска</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:14px;">
+      <a href="https://t.me/dizaika2" style="font-size:12px;color:rgba(160,80,255,0.8);text-decoration:none;">
+        Смотреть больше примеров в сообществе →
+      </a>
+    </div>
+  </div>
+  <!-- ══════════════════ PROMO REMINDER ══════════════════ -->
+  <div class="promo-reminder">
+    <div class="promo-reminder-icon">🎁</div>
+    <div class="promo-reminder-text">
+      <strong>Не забудьте про промокод!</strong>
+      Введите <span class="promo-reminder-code">FREE50</span> при регистрации и получите <strong style="color:#fff">50 бесплатных генераций</strong>
+    </div>
+  </div>
+  <!-- ══════════════════ CTA ══════════════════ -->
+  <div class="cta-block">
+    <div class="cta-title">Попробуйте прямо сейчас — бесплатно</div>
+    <div class="cta-desc">
+      Зарегистрируйтесь в боте, введите промокод <strong style="color:#fff">FREE50</strong> и сделайте первую фотопривязку за 60 секунд. Никаких обязательств.
+    </div>
+    <div class="cta-buttons">
+      <a href="https://t.me/dizaika_bot" class="btn-primary" style="text-align:center;">
+        🤖 Запустить бот в Telegram
+      </a>
+      <a href="https://t.me/dizaika2" class="btn-secondary" style="text-align:center;">
+        💬 Сообщество пользователей
+      </a>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+  <div class="section">
+    <div class="section-title">Отзывы пользователей</div>
+    <div class="reviews-list">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <div class="review-text">
+          Раньше ждали дизайнера 1–2 дня, а клиент уже уходил к конкурентам. Теперь прямо на встрече показываю визуализацию — конверсия выросла раза в полтора. Инструмент реально закрывает больную точку.
+        </div>
+        <div class="review-author">
+          <div class="author-avatar">А</div>
+          <div>
+            <div class="author-name">Алексей М.</div>
+            <div class="author-role">Менеджер по продажам, рекламное агентство</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <div class="review-text">
+          Удивил реализм. Клиент спросил, это настоящая фотография или монтаж? Говорю — AI за 40 секунд. Он не поверил. Сразу оплатил.
+        </div>
+        <div class="review-author">
+          <div class="author-avatar">М</div>
+          <div>
+            <div class="author-name">Марина К.</div>
+            <div class="author-role">Владелец производства вывесок</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-quote">"</div>
+        <div class="review-text">
+          Пользуюсь уже месяц. Особенно нравится, что бот понимает специфику: правильно рендерит объёмные буквы, подсветку. Не нужно объяснять базовые вещи, как обычным нейросетям.
+        </div>
+        <div class="review-author">
+          <div class="author-avatar">Д</div>
+          <div>
+            <div class="author-name">Дмитрий Р.</div>
+            <div class="author-role">Дизайнер, студия наружной рекламы</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <div class="footer">
+    <div class="footer-logo">
+      ДИЗ<span class="logo-ai">AI</span>КА
+    </div>
+    <div class="footer-links">
+      <a href="https://t.me/dizaika_bot">Telegram-бот</a>
+      <a href="https://t.me/dizaika2">Сообщество</a>
+    </div>
+    <div class="footer-copy">
+      Вы получили это письмо, так как интересовались сервисом ДИЗAIKA.<br>
+      <a href="#UNSUBSCRIBE_LINK#">Отписаться от рассылки</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
